@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SubberConverter
+GenericName=Audio Extractor
+Comment=Turn videos into small audio files for Subber
+Exec=subberconverter %F
+Icon=com.digitalku.subberconverter
+Terminal=false
+Categories=AudioVideo;Audio;GTK;GNOME;
+Keywords=subtitle;audio;extract;flac;video;subber;
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/mp2t;audio/x-matroska;audio/mp4;
+StartupNotify=true

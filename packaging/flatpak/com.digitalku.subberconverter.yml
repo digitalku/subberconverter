@@ -1,0 +1,38 @@
+# The Flatpak of SubberConverter, for the Digitalku remote
+# (flatpak.digitalku.com). build-release.sh builds a tagged release from it,
+# build-local.sh the working tree.
+#
+# Nothing is built or bundled: Python, PyGObject, GTK 4, libadwaita, ffmpeg and
+# ffprobe are all in the GNOME runtime, and the application has no pip package.
+app-id: com.digitalku.subberconverter
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: subberconverter
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # The audio file is written next to the video. The file chooser alone would
+  # give access to the video and not to its folder.
+  - --filesystem=host
+
+modules:
+  - name: subberconverter
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 -t /app/share/subberconverter/subberconverter subberconverter/*.py
+      - python3 -m compileall -q --invalidation-mode unchecked-hash /app/share/subberconverter
+      - install -Dm755 -t /app/bin bin/subberconverter bin/subberconverter-cli
+      - install -Dm644 -t /app/share/applications data/com.digitalku.subberconverter.desktop
+      - install -Dm644 -t /app/share/metainfo packaging/flatpak/com.digitalku.subberconverter.metainfo.xml
+      - cd data/icons/hicolor && find . -path '*/apps/com.digitalku.subberconverter*' -type f -exec install -Dm644 {} /app/share/icons/hicolor/{} \;
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - scratch
+          - SubberConverter-icon-pack
+          - .git

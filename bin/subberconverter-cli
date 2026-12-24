@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+import os
+import sys
+
+root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+# Installed, the package is in share/subberconverter; in a checkout, in the root.
+sys.path.insert(0, os.path.join(root, "share", "subberconverter"))
+sys.path.insert(1, root)
+
+from subberconverter.cli import main  # noqa: E402
+
+sys.exit(main())

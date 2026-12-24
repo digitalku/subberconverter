@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.digitalku.subberconverter</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>SubberConverter</name>
+  <summary>Turn videos into small audio files for Subber</summary>
+  <developer id="com.digitalku">
+    <name>Digitalku</name>
+  </developer>
+  <description>
+    <p>
+      SubberConverter is a companion to Subber, which makes subtitles from
+      audio. It extracts the audio of a video into a small file ready to upload
+      to Subber, so the video itself stays on your computer.
+    </p>
+    <p>
+      Subber is a separate application and is not included. Install it from
+      github.com/digitalku/subber.
+    </p>
+    <ul>
+      <li>Convert several videos in one go</li>
+      <li>Choose the audio language once for all files, or the tracks of each one</li>
+      <li>Takes the center channel of surround sound, where the dialogue is</li>
+      <li>Keeps the audio in step with the video, so the subtitles are too</li>
+      <li>A source quality option, for vocal separation in Subber</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.digitalku.subberconverter.desktop</launchable>
+  <url type="homepage">https://flatpak.digitalku.com/apps/subberconverter/</url>
+  <url type="vcs-browser">https://github.com/digitalku/subberconverter</url>
+  <provides>
+    <binary>subberconverter</binary>
+    <binary>subberconverter-cli</binary>
+  </provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Videos with their audio tracks, ready to convert</caption>
+      <image type="source" width="1000" height="760">https://flatpak.digitalku.com/screenshots/com.digitalku.subberconverter/0.1.0/files.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Converted files, ready to upload to Subber</caption>
+      <image type="source" width="1000" height="760">https://flatpak.digitalku.com/screenshots/com.digitalku.subberconverter/0.1.0/done.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Converting several videos</caption>
+      <image type="source" width="1000" height="760">https://flatpak.digitalku.com/screenshots/com.digitalku.subberconverter/0.1.0/converting.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Start by dropping videos on the window</caption>
+      <image type="source" width="1000" height="760">https://flatpak.digitalku.com/screenshots/com.digitalku.subberconverter/0.1.0/welcome.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <releases>
+    <release version="0.1.0" date="2026-12-25">
+      <description>
+        <p>The first version: convert several videos in one go, choose the audio language or the tracks, take the center channel of surround sound, and keep the audio in step with the video.</p>
+      </description>
+    </release>
+  </releases>
+</component>
